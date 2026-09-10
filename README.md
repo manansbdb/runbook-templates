@@ -5,14 +5,14 @@
 <h1 align="center">runbook-templates</h1>
 
 <p align="center">
-  <strong>EN</strong> Incident and ops runbook templates + example<br/>
-  <strong>PT</strong> Templates de runbook de incidente e ops + exemplo
+  <strong>EN</strong> Incident and operations runbook templates<br/>
+  <strong>PT</strong> Templates de runbook de incidentes e operações
 </p>
 
 <p align="center">
   <a href="https://github.com/manansbdb/runbook-templates/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge" alt="MIT" /></a>
   <img src="https://img.shields.io/badge/lang-EN%20%7C%20PT-3b82f6?style=for-the-badge" alt="EN PT" />
-  <img src="https://img.shields.io/badge/runbooks-ef4444?style=for-the-badge" alt="runbooks" />
+  <img src="https://img.shields.io/badge/Runbooks-f97316?style=for-the-badge" alt="Runbooks" />
   <a href="#support--apoio"><img src="https://img.shields.io/badge/donate-BTC-f59e0b?style=for-the-badge" alt="Donate BTC" /></a>
 </p>
 
@@ -22,18 +22,21 @@
 
 | English | Português |
 |---------|-----------|
-| Templates for **incident** and **service** runbooks, plus an API latency example. | Templates de runbooks de **incidente** e **serviço**, com exemplo de latência de API. |
-| Copy into `docs/runbooks/` before the next incident. | Copia para `docs/runbooks/` antes do próximo incidente. |
+| Incident and operations runbook templates. | Templates de runbook de incidentes e operações. |
+| Free templates/checklists you copy into your own docs — no paid services. | Templates/checklists gratuitos para copiares — sem serviços pagos. |
 
 ```mermaid
 flowchart LR
-  A["🚨 Alert"] --> B["📘 incident-runbook.md"]
-  B --> C["🔧 Mitigate"]
-  C --> D["📝 Postmortem"]
+  A["🚨 Incident"] --> B["📘 Incident runbook"]
+  C["🛠️ Day-2 ops"] --> D["📗 Service runbook"]
+  B --> E["✅ Mitigate / resolve"]
+  D --> F["✅ Steady operations"]
   style A fill:#ef4444,stroke:#b91c1c,color:#fff
   style B fill:#f97316,stroke:#c2410c,color:#fff
-  style C fill:#2563eb,stroke:#1d4ed8,color:#fff
-  style D fill:#22c55e,stroke:#15803d,color:#fff
+  style C fill:#3b82f6,stroke:#1d4ed8,color:#fff
+  style D fill:#0ea5e9,stroke:#0369a1,color:#fff
+  style E fill:#22c55e,stroke:#15803d,color:#fff
+  style F fill:#22c55e,stroke:#15803d,color:#fff
 ```
 
 ---
@@ -47,13 +50,13 @@ git clone https://github.com/manansbdb/runbook-templates.git
 cd runbook-templates
 ```
 
-### 2) Apply / Aplica
+### 2) Copy a template / Copia um template
 
 ```bash
-mkdir -p /path/to/your-project/docs/runbooks
-cp templates/incident-runbook.md /path/to/your-project/docs/runbooks/
-cp templates/service-runbook.md /path/to/your-project/docs/runbooks/
-cp examples/api-latency-example.md /path/to/your-project/docs/runbooks/
+cp templates/incident-runbook.md /path/to/your-docs/RUNBOOK-incident.md
+cp templates/service-runbook.md /path/to/your-docs/RUNBOOK-service.md
+# optional filled example
+cp examples/api-latency-example.md /path/to/your-docs/
 ```
 
 ### Requirements / Requisitos
@@ -67,7 +70,8 @@ cp examples/api-latency-example.md /path/to/your-project/docs/runbooks/
 
 ```bash
 git clone https://github.com/manansbdb/runbook-templates.git
-cp runbook-templates/templates/incident-runbook.md ./docs/runbooks/
+cd runbook-templates
+cp templates/incident-runbook.md ./MY-INCIDENT-RUNBOOK.md
 ```
 
 ---
@@ -76,9 +80,9 @@ cp runbook-templates/templates/incident-runbook.md ./docs/runbooks/
 
 | Path | Purpose / Função |
 |------|------------------|
-| `templates/incident-runbook.md` | Incident response |
-| `templates/service-runbook.md` | Steady-state ops |
-| `examples/api-latency-example.md` | Sample filled runbook |
+| `templates/incident-runbook.md` | Incident response / Resposta a incidentes |
+| `templates/service-runbook.md` | Day-2 ops / Operações day-2 |
+| `examples/api-latency-example.md` | Filled example / Exemplo preenchido |
 | `SUPPORT.md` | Donations / Doações |
 
 ---
